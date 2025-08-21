@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assemble Your Destiny - Avengers Landing Page</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Framer Motion CDN -->
+    <script src="https://unpkg.com/framer-motion@10/dist/framer-motion.js"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'avengers-red': '#C5282F',
+                        'avengers-blue': '#1E40AF',
+                        'avengers-gold': '#F59E0B'
+                    },
+                    fontFamily: {
+                        'hero': ['Impact', 'Arial Black', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    
+    <!-- Animated Navigation Bar -->
+    <!-- Uses Framer Motion to slide down from top with a slight delay -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo/Brand - animated on load -->
+                <div id="nav-logo" class="text-2xl font-bold text-avengers-gold">
+                    AVENGERS
+                </div>
+                
+                <!-- Nav Links - hidden on mobile, shown on desktop -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="hover:text-avengers-gold transition-colors duration-300">Home</a>
+                    <a href="#features" class="hover:text-avengers-gold transition-colors duration-300">Mission</a>
+                    <a href="#characters" class="hover:text-avengers-gold transition-colors duration-300">Heroes</a>
+                    <a href="#cta" class="hover:text-avengers-gold transition-colors duration-300">Join</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <!-- Full-width background with fade-in and slide-up animations -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-blue-900 to-red-900 overflow-hidden">
+        
+        <!-- Background Pattern Overlay -->
+        <div class="absolute inset-0 bg-black/30"></div>
+        
+        <!-- Animated background elements for visual interest -->
+        <div id="bg-circle-1" class="absolute top-20 left-10 w-32 h-32 bg-avengers-blue/20 rounded-full blur-xl"></div>
+        <div id="bg-circle-2" class="absolute bottom-20 right-10 w-48 h-48 bg-avengers-red/20 rounded-full blur-xl"></div>
+        
+        <!-- Main Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-6xl mx-auto">
+            
+            <!-- Main Headline - Fade in and slide up animation -->
+            <div id="hero-title" class="mb-8">
+                <h1 class="text-4xl md:text-6xl lg:text-8xl font-hero font-black leading-tight">
+                    <span class="block text-white">EARTH'S</span>
+                    <span class="block text-avengers-gold">MIGHTIEST</span>
+                    <span class="block text-avengers-red">HEROES</span>
+                </h1>
+            </div>
+            
+            <!-- Subtitle - Animated with delay -->
+            <div id="hero-subtitle" class="mb-12">
+                <p class="text-lg md:text-2xl lg:text-3xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                    When the world faces threats too big for any one hero, 
+                    <span class="text-avengers-gold font-semibold">we assemble</span>. 
+                    Join the ultimate team and become part of something greater.
+                </p>
+            </div>
+            
+            <!-- Hero CTA Buttons - Staggered animation -->
+            <div id="hero-buttons" class="space-y-4 md:space-y-0 md:space-x-6 md:flex md:justify-center">
+                <button id="primary-cta" class="w-full md:w-auto bg-avengers-red hover:bg-red-600 text-white font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                    Join the Avengers
+                </button>
+                <button id="secondary-cta" class="w-full md:w-auto border-2 border-avengers-gold text-avengers-gold hover:bg-avengers-gold hover:text-black font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300">
+                    Learn More
+                </button>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div id="scroll-indicator" class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+            <div class="w-6 h-10 border-2 border-white rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-white rounded-full mt-2 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <!-- Two-column layout on desktop, single column on mobile -->
+    <section id="features" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4 max-w-6xl">
+            
+            <!-- Section Header -->
+            <div id="features-header" class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">
+                    Our <span class="text-avengers-gold">Mission</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    We protect Earth from threats beyond the capabilities of conventional forces, 
+                    standing as humanity's first line of defense.
+                </p>
+            </div>
+            
+            <!-- Features Grid -->
+            <div class="grid md:grid-cols-2 gap-12">
+                
+                <!-- Feature 1 - Animated card -->
+                <div id="feature-1" class="bg-gray-900 p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-avengers-blue rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Global Protection</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        We respond to threats anywhere on Earth within minutes. Our global network 
+                        and advanced technology ensure no crisis goes unanswered, protecting billions of lives.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 - Animated card with delay -->
+                <div id="feature-2" class="bg-gray-900 p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-avengers-red rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">United We Stand</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Individual heroes are powerful, but together we're unstoppable. Our diverse team 
+                        combines unique abilities to face any challenge that threatens our world.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-4 max-w-6xl">
+            
+            <!-- Section Header -->
+            <div id="characters-header" class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">
+                    Meet the <span class="text-avengers-red">Heroes</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Each Avenger brings unique skills and unwavering dedication to protecting Earth 
+                    from forces beyond ordinary comprehension.
+                </p>
+            </div>
+            
+            <!-- Characters Grid - 3 columns on desktop, responsive -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Character 1 -->
+                <div id="character-1" class="bg-gradient-to-b from-red-900 to-gray-800 p-6 rounded-xl shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="w-20 h-20 bg-avengers-red rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <span class="text-2xl font-bold">IM</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Iron Man</h3>
+                    <p class="text-gray-300 text-sm">Genius, billionaire, playboy, philanthropist. Advanced armor and unlimited resources.</p>
+                </div>
+                
+                <!-- Character 2 -->
+                <div id="character-2" class="bg-gradient-to-b from-blue-900 to-gray-800 p-6 rounded-xl shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="w-20 h-20 bg-avengers-blue rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <span class="text-2xl font-bold">CA</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Captain America</h3>
+                    <p class="text-gray-300 text-sm">Super-soldier with unbreakable shield and unwavering moral compass.</p>
+                </div>
+                
+                <!-- Character 3 -->
+                <div id="character-3" class="bg-gradient-to-b from-green-900 to-gray-800 p-6 rounded-xl shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="w-20 h-20 bg-green-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <span class="text-2xl font-bold">H</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Hulk</h3>
+                    <p class="text-gray-300 text-sm">Incredible strength that grows with anger. The strongest there is.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call-to-Action Section -->
+    <section id="cta" class="py-20 bg-gradient-to-r from-avengers-red via-purple-900 to-avengers-blue relative overflow-hidden">
+        
+        <!-- Background effects -->
+        <div class="absolute inset-0 bg-black/40"></div>
+        
+        <div class="container mx-auto px-4 max-w-4xl relative z-10">
+            <div id="cta-content" class="text-center">
+                
+                <!-- CTA Header -->
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">
+                    Ready to <span class="text-avengers-gold">Assemble</span>?
+                </h2>
+                
+                <!-- CTA Description -->
+                <p class="text-xl md:text-2xl text-gray-200 mb-10 leading-relaxed">
+                    The world needs heroes. Join Earth's Mightiest Heroes and help protect humanity 
+                    from threats both earthly and cosmic.
+                </p>
+                
+                <!-- Main CTA Button - Enhanced hover animations -->
+                <button id="main-cta-button" class="bg-avengers-gold hover:bg-yellow-400 text-black font-bold py-6 px-12 rounded-lg text-xl shadow-2xl transform transition-all duration-300 hover:scale-110 hover:shadow-3xl">
+                    Join the Avengers Initiative
+                </button>
+                
+                <!-- Secondary info -->
+                <p class="text-sm text-gray-400 mt-6">
+                    * Background check and superhero training required
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-black py-12">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                
+                <!-- Footer Logo/Brand -->
+                <div>
+                    <h3 class="text-2xl font-bold text-avengers-gold mb-4">AVENGERS</h3>
+                    <p class="text-gray-400">
+                        Earth's Mightiest Heroes, protecting the world since the Battle of New York.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#hero" class="hover:text-avengers-gold transition-colors">Home</a></li>
+                        <li><a href="#features" class="hover:text-avengers-gold transition-colors">Mission</a></li>
+                        <li><a href="#characters" class="hover:text-avengers-gold transition-colors">Heroes</a></li>
+                        <li><a href="#cta" class="hover:text-avengers-gold transition-colors">Join Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Avengers Tower, NYC</li>
+                        <li>Emergency: Assemble</li>
+                        <li>Email: heroes@avengers.earth</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 Avengers Initiative. All rights reserved. | Protecting Earth since 2012</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Framer Motion Animation Script -->
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Navbar animation - slide down from top
+            const navbar = document.getElementById('navbar');
+            const navLogo = document.getElementById('nav-logo');
+            
+            // Initial state: navbar hidden above screen
+            navbar.style.transform = 'translateY(-100%)';
+            navbar.style.opacity = '0';
+            
+            // Animate navbar entrance
+            setTimeout(() => {
+                navbar.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                navbar.style.transform = 'translateY(0)';
+                navbar.style.opacity = '1';
+            }, 500);
+            
+            // Logo pulse animation after navbar appears
+            setTimeout(() => {
+                navLogo.style.animation = 'pulse 2s infinite';
+            }, 1300);
+            
+            
+            // Hero Section Animations
+            const heroTitle = document.getElementById('hero-title');
+            const heroSubtitle = document.getElementById('hero-subtitle');
+            const heroButtons = document.getElementById('hero-buttons');
+            const scrollIndicator = document.getElementById('scroll-indicator');
+            
+            // Background circles animation
+            const bgCircle1 = document.getElementById('bg-circle-1');
+            const bgCircle2 = document.getElementById('bg-circle-2');
+            
+            // Initial states
+            heroTitle.style.opacity = '0';
+            heroTitle.style.transform = 'translateY(50px)';
+            heroSubtitle.style.opacity = '0';
+            heroSubtitle.style.transform = 'translateY(50px)';
+            heroButtons.style.opacity = '0';
+            heroButtons.style.transform = 'translateY(50px)';
+            scrollIndicator.style.opacity = '0';
+            
+            // Background circles initial state
+            bgCircle1.style.opacity = '0';
+            bgCircle1.style.transform = 'scale(0.5) translateX(-50px)';
+            bgCircle2.style.opacity = '0';
+            bgCircle2.style.transform = 'scale(0.5) translateX(50px)';
+            
+            // Staggered hero animations
+            setTimeout(() => {
+                // Background circles
+                bgCircle1.style.transition = 'all 1.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                bgCircle1.style.opacity = '1';
+                bgCircle1.style.transform = 'scale(1) translateX(0)';
+                
+                bgCircle2.style.transition = 'all 1.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                bgCircle2.style.opacity = '1';
+                bgCircle2.style.transform = 'scale(1) translateX(0)';
+            }, 800);
+            
+            setTimeout(() => {
+                heroTitle.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                heroTitle.style.opacity = '1';
+                heroTitle.style.transform = 'translateY(0)';
+            }, 1000);
+            
+            setTimeout(() => {
+                heroSubtitle.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                heroSubtitle.style.opacity = '1';
+                heroSubtitle.style.transform = 'translateY(0)';
+            }, 1400);
+            
+            setTimeout(() => {
+                heroButtons.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                heroButtons.style.opacity = '1';
+                heroButtons.style.transform = 'translateY(0)';
+            }, 1800);
+            
+            setTimeout(() => {
+                scrollIndicator.style.transition = 'all 0.8s ease-out';
+                scrollIndicator.style.opacity = '1';
+            }, 2200);
+            
+            
+            // Features Section - Intersection Observer for scroll-triggered animations
+            const featuresHeader = document.getElementById('features-header');
+            const feature1 = document.getElementById('feature-1');
+            const feature2 = document.getElementById('feature-2');
+            
+            // Initial states
+            featuresHeader.style.opacity = '0';
+            featuresHeader.style.transform = 'translateY(50px)';
+            feature1.style.opacity = '0';
+            feature1.style.transform = 'translateY(50px) translateX(-30px)';
+            feature2.style.opacity = '0';
+            feature2.style.transform = 'translateY(50px) translateX(30px)';
+            
+            
+            // Characters Section
+            const charactersHeader = document.getElementById('characters-header');
+            const character1 = document.getElementById('character-1');
+            const character2 = document.getElementById('character-2');
+            const character3 = document.getElementById('character-3');
+            
+            // Initial states
+            charactersHeader.style.opacity = '0';
+            charactersHeader.style.transform = 'translateY(50px)';
+            character1.style.opacity = '0';
+            character1.style.transform = 'translateY(50px) scale(0.8)';
+            character2.style.opacity = '0';
+            character2.style.transform = 'translateY(50px) scale(0.8)';
+            character3.style.opacity = '0';
+            character3.style.transform = 'translateY(50px) scale(0.8)';
+            
+            
+            // CTA Section
+            const ctaContent = document.getElementById('cta-content');
+            ctaContent.style.opacity = '0';
+            ctaContent.style.transform = 'translateY(50px)';
+            
+            
+            // Footer
+            const footer = document.getElementById('footer');
+            footer.style.opacity = '0';
+            footer.style.transform = 'translateY(30px)';
+            
+            
+            // Intersection Observer for scroll-triggered animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '-50px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const element = entry.target;
+                        
+                        // Features section animations
+                        if (element === featuresHeader) {
+                            element.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                            element.style.opacity = '1';
+                            element.style.transform = 'translateY(0)';
+                            
+                            // Stagger feature cards
+                            setTimeout(() => {
+                                feature1.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                                feature1.style.opacity = '1';
+                                feature1.style.transform = 'translateY(0) translateX(0)';
+                            }, 300);
+                            
+                            setTimeout(() => {
+                                feature2.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                                feature2.style.opacity = '1';
+                                feature2.style.transform = 'translateY(0) translateX(0)';
+                            }, 500);
+                        }
+                        
+                        // Characters section animations
+                        if (element === charactersHeader) {
+                            element.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                            element.style.opacity = '1';
+                            element.style.transform = 'translateY(0)';
+                            
+                            // Stagger character cards
+                            setTimeout(() => {
+                                character1.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                                character1.style.opacity = '1';
+                                character1.style.transform = 'translateY(0) scale(1)';
+                            }, 200);
+                            
+                            setTimeout(() => {
+                                character2.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                                character2.style.opacity = '1';
+                                character2.style.transform = 'translateY(0) scale(1)';
+                            }, 400);
+                            
+                            setTimeout(() => {
+                                character3.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                                character3.style.opacity = '1';
+                                character3.style.transform = 'translateY(0) scale(1)';
+                            }, 600);
+                        }
+                        
+                        // CTA section animation
+                        if (element === ctaContent) {
+                            element.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                            element.style.opacity = '1';
+                            element.style.transform = 'translateY(0)';
+                        }
+                        
+                        // Footer animation
+                        if (element === footer) {
+                            element.style.transition = 'all 0.8s ease-out';
+                            element.style.opacity = '1';
+                            element.style.transform = 'translateY(0)';
+                        }
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for scroll animations
+            observer.observe(featuresHeader);
+            observer.observe(charactersHeader);
+            observer.observe(ctaContent);
+            observer.observe(footer);
+            
+            
+            // Enhanced button hover effects
+            const primaryCTA = document.getElementById('primary-cta');
+            const secondaryCTA = document.getElementById('secondary-cta');
+            const mainCTAButton = document.getElementById('main-cta-button');
+            
+            // Add enhanced hover effects to CTA buttons
+            [primaryCTA, secondaryCTA, mainCTAButton].forEach(button => {
+                if (button) {
+                    button.addEventListener('mouseenter', function() {
+                        this.style.transform = 'scale(1.05) translateY(-2px)';
+                        this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.4)';
+                    });
+                    
+                    button.addEventListener('mouseleave', function() {
+                        this.style.transform = 'scale(1) translateY(0)';
+                        this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
+                    });
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Add some CSS animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes pulse {
+                    0%, 100% { transform: scale(1); }
+                    50% { transform: scale(1.05); }
+                }
+                
+                @keyframes float {
+                    0%, 100% { transform: translateY(0px); }
+                    50% { transform: translateY(-10px); }
+                }
+                
+                .hover\\:shadow-3xl:hover {
+                    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+                }
+                
+                /* Continuous floating animation for background circles */
+                #bg-circle-1 {
+                    animation: float 6s ease-in-out infinite;
+                }
+                
+                #bg-circle-2 {
+                    animation: float 8s ease-in-out infinite reverse;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+
+</body>
+</html>
